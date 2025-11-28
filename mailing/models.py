@@ -43,21 +43,15 @@ class Mailing(models.Model):
         default=STATUS_CREATED,
         verbose_name="Статус",
     )
-    recipients = models.ManyToManyField(
-        Recipient, related_name="mailings", verbose_name="Получатели"
-    )
+    recipients = models.ManyToManyField(Recipient, related_name="mailings", verbose_name="Получатели")
     message = models.ForeignKey(
         Message,
         on_delete=models.CASCADE,
         related_name="mailings",
         verbose_name="Сообщение",
     )
-    start_datetime = models.DateTimeField(
-        verbose_name="Дата и время первой отправки рассылки"
-    )
-    end_datetime = models.DateTimeField(
-        verbose_name="Дата и время окончания отправки рассылки"
-    )
+    start_datetime = models.DateTimeField(verbose_name="Дата и время первой отправки рассылки")
+    end_datetime = models.DateTimeField(verbose_name="Дата и время окончания отправки рассылки")
 
     class Meta:
         verbose_name = "Рассылка"
@@ -89,9 +83,7 @@ class MailingAttempt(models.Model):
         related_name="attempts",
         verbose_name="Рассылка",
     )
-    attempt_datetime = models.DateTimeField(
-        verbose_name="Дата и время попытки рассылки"
-    )
+    attempt_datetime = models.DateTimeField(verbose_name="Дата и время попытки рассылки")
 
     class Meta:
         verbose_name = "Попытка рассылки"
