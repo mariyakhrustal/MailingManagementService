@@ -27,9 +27,9 @@ class Message(models.Model):
 
 
 class Mailing(models.Model):
-    STATUS_CREATED = "Создана"
-    STATUS_RUNNING = "Запущена"
-    STATUS_FINISHED = "Завершена"
+    STATUS_CREATED = "created"
+    STATUS_RUNNING = "running"
+    STATUS_FINISHED = "finished"
 
     STATUS_CHOICES = [
         (STATUS_CREATED, "Создана"),
@@ -62,8 +62,8 @@ class Mailing(models.Model):
 
 
 class MailingAttempt(models.Model):
-    STATUS_SUCCESS = "Успешно"
-    STATUS_FAIL = "Не успешно"
+    STATUS_SUCCESS = "success"
+    STATUS_FAIL = "fail"
 
     STATUS_CHOICES = [
         (STATUS_SUCCESS, "Успешно"),
@@ -76,7 +76,7 @@ class MailingAttempt(models.Model):
         default=STATUS_FAIL,
         verbose_name="Статус попытки рассылки",
     )
-    server_response = models.TextField(verbose_name="Ответ почтового сервера")
+    server_response = models.TextField(verbose_name="Ответ почтового сервера", blank=True, null=True)
     mailing = models.ForeignKey(
         Mailing,
         on_delete=models.CASCADE,
