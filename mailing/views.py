@@ -1,17 +1,13 @@
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
-from mailing.models import Recipient
+from django.views.generic import CreateView, DeleteView, ListView, UpdateView
+
 from mailing.forms import RecipientForm
+from mailing.models import Recipient
 
 
 class RecipientList(ListView):
     model = Recipient
     context_object_name = "recipients"
-
-
-class RecipientDetail(DetailView):
-    model = Recipient
-    context_object_name = "recipient"
 
 
 class RecipientCreate(CreateView):
@@ -29,4 +25,3 @@ class RecipientUpdate(UpdateView):
 class RecipientDelete(DeleteView):
     model = Recipient
     success_url = reverse_lazy("mailing:recipient_list")
-
