@@ -1,6 +1,6 @@
 from django.forms import ModelForm, BooleanField
 
-from mailing.models import Recipient
+from mailing.models import Recipient, Message
 
 
 class StyleFormMixin:
@@ -21,3 +21,9 @@ class RecipientForm(StyleFormMixin, ModelForm):
             "full_name",
             "comment",
         )
+
+
+class MessageForm(StyleFormMixin, ModelForm):
+    class Meta:
+        model = Message
+        fields = ("subject", "body",)
