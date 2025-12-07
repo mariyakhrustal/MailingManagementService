@@ -38,13 +38,13 @@ class MailingAdmin(admin.ModelAdmin):
         "status",
         "message",
         "get_recipients",
-        "start_datetime",
-        "end_datetime",
+        "start_time",
+        "end_time",
     )
     list_filter = (
         "status",
-        "start_datetime",
-        "end_datetime",
+        "start_time",
+        "end_time",
     )
     search_fields = ("message__subject",)
 
