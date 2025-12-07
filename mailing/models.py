@@ -68,11 +68,11 @@ class Mailing(models.Model):
         now = timezone.now()
 
         if now < self.start_time:
-            new_status = self.STATUS_CREATED
+            new_status = "Создана"
         elif self.start_time <= now <= self.end_time:
-            new_status = self.STATUS_RUNNING
+            new_status = "Запущена"
         elif now > self.end_time:
-            new_status = self.STATUS_FINISHED
+            new_status = "Завершена"
 
         if self.status != new_status:
             self.status = new_status
