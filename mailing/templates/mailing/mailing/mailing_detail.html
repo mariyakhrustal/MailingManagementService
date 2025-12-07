@@ -4,8 +4,8 @@
 <div>
     <h2>Рассылка №{{ mailing.pk }}</h2>
     <p><b>Статус:</b> {{ mailing.status }}</p>
-    <p><b>Начало отправки:</b> {{ mailing.start_time }}</p>
-    <p><b>Окончание отправки:</b> {{ mailing.end_time }}</p>
+    <p><b>Начало отправки:</b> {{ mailing.start_time|date:"d.m.Y H:i" }}</p>
+    <p><b>Окончание отправки:</b> {{ mailing.end_time|date:"d.m.Y H:i" }}</p>
     <p><b>Сообщение:</b> {{ mailing.message.subject }}</p>
     <p><b>Получатели:</b></p>
     <ul>

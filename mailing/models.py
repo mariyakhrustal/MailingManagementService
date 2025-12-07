@@ -1,4 +1,3 @@
-from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 
@@ -54,15 +53,6 @@ class Mailing(models.Model):
     )
     start_time = models.DateTimeField(verbose_name="Дата и время отправки рассылки")
     end_time = models.DateTimeField(verbose_name="Дата и время окончания отправки рассылки")
-
-    def clean(self):
-        now = timezone.now()
-
-        if self.start_time < now:
-            raise ValidationError("Дата начала рассылки не может быть в прошлом!")
-
-        if self.start_time >= self.end_time:
-            raise ValidationError("Дата начала рассылки не может быть раньше даты окончания рассылки!")
 
     def update_status(self):
         now = timezone.now()

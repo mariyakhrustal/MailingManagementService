@@ -22,11 +22,8 @@ line_length = 119
 
 profile = "black"
 
-skip_dirs = [
-    "migrations",
-]
-
 skip_glob = [
+    "*/migrations/*",
     "manage.py",
     "settings.py"
 ]
