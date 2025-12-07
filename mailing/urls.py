@@ -1,7 +1,7 @@
 from django.urls import path
 
-from mailing.apps import MailingConfig
 from mailing import views
+from mailing.apps import MailingConfig
 
 app_name = MailingConfig.name
 

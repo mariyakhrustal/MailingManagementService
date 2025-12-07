@@ -76,7 +76,7 @@ class Mailing(models.Model):
 
         if self.status != new_status:
             self.status = new_status
-            self.save(update_fields=['status'])
+            self.save(update_fields=["status"])
 
     def __str__(self):
         return f"Рассылка номер: {self.pk} - {self.status}"

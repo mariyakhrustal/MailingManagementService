@@ -1,8 +1,8 @@
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
-from mailing.forms import RecipientForm, MessageForm
-from mailing.models import Recipient, Message
+from mailing.forms import MessageForm, RecipientForm
+from mailing.models import Message, Recipient
 
 
 # Views for recipients
