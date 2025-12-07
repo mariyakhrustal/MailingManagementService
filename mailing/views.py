@@ -1,8 +1,8 @@
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
-from mailing.forms import MessageForm, RecipientForm
-from mailing.models import Message, Recipient
+from mailing.forms import MessageForm, RecipientForm, MailingForm
+from mailing.models import Message, Recipient, Mailing
 
 
 # Views for recipients
@@ -69,3 +69,41 @@ class MessageDelete(DeleteView):
     model = Message
     success_url = reverse_lazy("mailing:message_list")
     template_name = "mailing/message/message_confirm_delete.html"
+
+
+# Views for mailing
+class MailingList(ListView):
+    model = Mailing
+    context_object_name = "mailings"
+    template_name = "mailing/mailing/mailing_list.html"
+
+
+class MailingDetail(DetailView):
+    model = Mailing
+    context_object_name = "mailing"
+    template_name = "mailing/mailing/mailing_detail.html"
+
+    def get_object(self, queryset=None):
+        obj = super().get_object(queryset)
+        obj.update_status()  # ← пересчёт и сохранение статуса
+        return obj
+
+
+class MailingCreate(CreateView):
+    model = Mailing
+    form_class = MailingForm
+    template_name = "mailing/mailing/mailing_form.html"
+    success_url = reverse_lazy("mailing:mailing_list")
+
+
+class MailingUpdate(UpdateView):
+    model = Mailing
+    form_class = MailingForm
+    template_name = "mailing/mailing/mailing_form.html"
+    success_url = reverse_lazy("mailing:mailing_list")
+
+
+class MailingDelete(DeleteView):
+    model = Mailing
+    success_url = reverse_lazy("mailing:mailing_list")
+    template_name = "mailing/mailing/mailing_confirm_delete.html"

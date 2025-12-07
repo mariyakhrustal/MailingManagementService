@@ -1,0 +1,26 @@
+{% extends 'mailing/base.html' %}
+
+{% block content %}
+<div>
+    <h2>Рассылка №{{ mailing.pk }}</h2>
+    <p><b>Статус:</b> {{ mailing.status }}</p>
+    <p><b>Начало отправки:</b> {{ mailing.start_time }}</p>
+    <p><b>Окончание отправки:</b> {{ mailing.end_time }}</p>
+    <p><b>Сообщение:</b> {{ mailing.message.subject }}</p>
+    <p><b>Получатели:</b></p>
+    <ul>
+        {% for r in mailing.recipients.all %}
+        <li>{{ r.full_name }} — {{ r.email }}</li>
+        {% empty %}
+        <tr>
+            <td colspan="3">Получателей нет</td>
+        </tr>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'mailing:mailing_update' mailing.pk %}" class="btn btn-warning">Изменить</a>
+    <a href="{% url 'mailing:mailing_delete' mailing.pk %}" class="btn btn-danger">Удалить</a>
+    <hr>
+    <a class="btn btn-primary" href="{% url 'mailing:mailing_list' %}">Назад</a>
+</div>
+{% endblock %}
