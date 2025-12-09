@@ -1,8 +1,13 @@
+from django.conf import settings
+from django.core.mail import send_mail
+from django.shortcuts import get_object_or_404, render
 from django.urls import reverse_lazy
+from django.utils import timezone
+from django.views import View
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
 from mailing.forms import MailingForm, MessageForm, RecipientForm
-from mailing.models import Mailing, Message, Recipient
+from mailing.models import Mailing, MailingAttempt, Message, Recipient
 
 
 # Views for recipients
@@ -107,3 +112,56 @@ class MailingDelete(DeleteView):
     model = Mailing
     success_url = reverse_lazy("mailing:mailing_list")
     template_name = "mailing/mailing/mailing_confirm_delete.html"
+
+
+class StartMailing(View):
+    """Контроллер для ручного запуска рассылки по требованию через интерфейс пользователя"""
+
+    template_name = "mailing/mailing/mailing_detail.html"
+
+    def post(self, request, pk):
+        mailing = get_object_or_404(Mailing, pk=pk)
+        now = timezone.now()
+        if not (mailing.start_time <= now <= mailing.end_time):
+            return render(
+                request,
+                self.template_name,
+                {
+                    "mailing": mailing,
+                    "error": "Сейчас отправка запрещена. Время отправки рассылки не входит в допустимое время.",
+                },
+            )
+        recipients = mailing.recipients.all()
+        success_count = 0
+        fail_count = 0
+
+        for recipient in recipients:
+            try:
+                send_mail(
+                    subject=mailing.message.subject,
+                    message=mailing.message.body,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[recipient.email],
+                    fail_silently=False,
+                )
+                MailingAttempt.objects.create(
+                    mailing=mailing,
+                    status=MailingAttempt.STATUS_SUCCESS,
+                    server_response="Отправлено успешно",
+                    attempt_datetime=now,
+                )
+                success_count += 1
+            except Exception as e:
+                MailingAttempt.objects.create(
+                    mailing=mailing,
+                    status=MailingAttempt.STATUS_FAIL,
+                    server_response=str(e),
+                    attempt_datetime=now,
+                )
+                fail_count += 1
+
+        return render(
+            request,
+            self.template_name,
+            {"mailing": mailing, "success": f"Рассылка завершена. Успешно: {success_count}, Ошибки: {fail_count}."},
+        )

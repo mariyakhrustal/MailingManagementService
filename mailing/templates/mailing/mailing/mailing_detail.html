@@ -1,6 +1,18 @@
 {% extends 'mailing/base.html' %}
 
 {% block content %}
+{% if error %}
+<div style="color: red; font-weight: bold; margin-bottom: 15px;">
+    {{ error }}
+</div>
+{% endif %}
+
+{% if success %}
+<div style="color: green; font-weight: bold; margin-bottom: 15px;">
+    {{ success }}
+</div>
+{% endif %}
+
 <div>
     <h2>Рассылка №{{ mailing.pk }}</h2>
     <p><b>Статус:</b> {{ mailing.status }}</p>
@@ -18,8 +30,17 @@
         {% endfor %}
     </ul>
 
-    <a href="{% url 'mailing:mailing_update' mailing.pk %}" class="btn btn-warning">Изменить</a>
-    <a href="{% url 'mailing:mailing_delete' mailing.pk %}" class="btn btn-danger">Удалить</a>
+    <a href="{% url 'mailing:mailing_update' mailing.pk %}" class="btn btn-warning me-1">Изменить</a>
+    <a href="{% url 'mailing:mailing_delete' mailing.pk %}" class="btn btn-danger ms-1">Удалить</a>
+    <div class="d-flex justify-content-center mt-2">
+        <form action="{% url 'mailing:mailing_start' mailing.pk %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">
+                Отправить сейчас
+            </button>
+        </form>
+    </div>
+
     <hr>
     <a class="btn btn-primary" href="{% url 'mailing:mailing_list' %}">Назад</a>
 </div>
