@@ -1,0 +1,49 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Попытки рассылок{% endblock %}
+
+{% block content %}
+<div>
+    <h1 class="mb-3">Попытки рассылок</h1>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Дата попытки</th>
+            <th>Статус</th>
+            <th>Ответ сервера</th>
+            <th>Рассылка</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for attempt in attempts %}
+        <tr>
+            <td>{{ attempt.id }}</td>
+            <td>{{ attempt.attempt_datetime|date:"d.m.Y H:i" }}</td>
+
+            <td>
+                {% if attempt.status == 'success' %}
+                <span class="text-success">Успешно</span>
+                {% else %}
+                <span class="text-danger">Не успешно</span>
+                {% endif %}
+            </td>
+
+            <td>{{ attempt.server_response|default:"-" }}</td>
+
+            <td>
+                <a href="{% url 'mailing:mailing_detail' attempt.mailing.pk %}">
+                    Рассылка №{{ attempt.mailing.pk }}
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Попыток рассылок пока нет</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

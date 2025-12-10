@@ -10,6 +10,13 @@ from mailing.forms import MailingForm, MessageForm, RecipientForm
 from mailing.models import Mailing, MailingAttempt, Message, Recipient
 
 
+# View for mailing attempts
+class MailingAttemptList(ListView):
+    model = MailingAttempt
+    template_name = "mailing/attempt_list.html"
+    context_object_name = "attempts"
+
+
 # view for home page
 class Home(TemplateView):
     template_name = "mailing/home.html"
