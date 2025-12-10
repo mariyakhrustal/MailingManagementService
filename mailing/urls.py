@@ -6,6 +6,8 @@ from mailing.apps import MailingConfig
 app_name = MailingConfig.name
 
 urlpatterns = [
+    # home page
+    path("", views.Home.as_view(), name="home"),
     # recipient
     path("recipients/", views.RecipientList.as_view(), name="recipient_list"),
     path("recipients/<int:pk>/", views.RecipientDetail.as_view(), name="recipient_detail"),

@@ -4,10 +4,35 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views import View
-from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView, TemplateView
 
 from mailing.forms import MailingForm, MessageForm, RecipientForm
 from mailing.models import Mailing, MailingAttempt, Message, Recipient
+
+
+# view for home page
+class Home(TemplateView):
+    template_name = "mailing/home.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        now = timezone.now()
+        # 1 Общее количество всех созданных рассылок.
+        total_mailings = Mailing.objects.all().count()
+        # 2 Количество активных рассылок
+        active_mailings = Mailing.objects.filter(
+            status="Запущена",
+            start_time__lte=now,
+            end_time__gte=now
+        ).count()
+        # 3 Количество уникальных получателей (общее число клиентов в системе).
+        unique_recipients = Recipient.objects.count()
+        context.update({
+            'total_mailings': total_mailings,
+            'active_mailings': active_mailings,
+            'unique_recipients': unique_recipients,
+        })
+        return context
 
 
 # Views for recipients
