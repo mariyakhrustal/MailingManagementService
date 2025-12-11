@@ -1,12 +1,12 @@
 import secrets
 
 from django.core.mail import send_mail
-from django.urls import reverse_lazy, reverse
 from django.shortcuts import get_object_or_404, redirect
-from django.views.generic import CreateView
+from django.urls import reverse, reverse_lazy
+from django.views.generic import CreateView, DetailView, UpdateView
 
 from config import settings
-from users.forms import UserRegisterForm
+from users.forms import ProfileForm, UserRegisterForm
 from users.models import User
 
 
@@ -37,3 +37,21 @@ def email_verification(request, token):
     user.is_active = True
     user.save()
     return redirect(reverse("users:login"))
+
+
+class ProfileView(DetailView):
+    model = User
+    template_name = "users/profile.html"
+
+    def get_object(self):
+        return self.request.user
+
+
+class ProfileUpdateView(UpdateView):
+    model = User
+    form_class = ProfileForm
+    template_name = "users/profile_edit.html"
+    success_url = reverse_lazy("users:profile")  # после сохранения вернёт на страницу профиля
+
+    def get_object(self):
+        return self.request.user  # редактируем только свой профиль

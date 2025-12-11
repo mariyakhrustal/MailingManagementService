@@ -6,7 +6,9 @@ from users.models import User
 class Command(BaseCommand):
     def handle(self, *args, **options):
         """Команда для создания суперопользователя"""
-        user = User.objects.create(email="admin@example.com", )
+        user = User.objects.create(
+            email="admin@example.com",
+        )
         user.set_password("123qwe")
         user.is_active = True
         user.is_staff = True
