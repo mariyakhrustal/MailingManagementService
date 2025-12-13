@@ -12,10 +12,13 @@ from mailing.models import Mailing, MailingAttempt, Message, Recipient
 
 
 # View for mailing attempts
-class MailingAttemptList(ListView):
+class MailingAttemptList(LoginRequiredMixin, ListView):
     model = MailingAttempt
     template_name = "mailing/attempt_list.html"
     context_object_name = "attempts"
+
+    def get_queryset(self):
+        return MailingAttempt.objects.filter(mailing__owner=self.request.user)
 
 
 # view for home page
@@ -42,16 +45,22 @@ class Home(TemplateView):
 
 
 # Views for recipients
-class RecipientList(ListView):
+class RecipientList(LoginRequiredMixin, ListView):
     model = Recipient
     context_object_name = "recipients"
     template_name = "mailing/recipient/recipient_list.html"
 
+    def get_queryset(self):
+        return Recipient.objects.filter(owner=self.request.user)
 
-class RecipientDetail(DetailView):
+
+class RecipientDetail(LoginRequiredMixin, DetailView):
     model = Recipient
     context_object_name = "recipient"
     template_name = "mailing/recipient/recipient_detail.html"
+
+    def get_queryset(self):
+        return Recipient.objects.filter(owner=self.request.user)
 
 
 class RecipientCreate(LoginRequiredMixin, CreateView):
@@ -68,30 +77,42 @@ class RecipientCreate(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class RecipientUpdate(UpdateView):
+class RecipientUpdate(LoginRequiredMixin, UpdateView):
     model = Recipient
     form_class = RecipientForm
     template_name = "mailing/recipient/recipient_form.html"
     success_url = reverse_lazy("mailing:recipient_list")
 
+    def get_queryset(self):
+        return Recipient.objects.filter(owner=self.request.user)
 
-class RecipientDelete(DeleteView):
+
+class RecipientDelete(LoginRequiredMixin, DeleteView):
     model = Recipient
     success_url = reverse_lazy("mailing:recipient_list")
     template_name = "mailing/recipient/recipient_confirm_delete.html"
 
+    def get_queryset(self):
+        return Recipient.objects.filter(owner=self.request.user)
+
 
 # Views for messages
-class MessageList(ListView):
+class MessageList(LoginRequiredMixin, ListView):
     model = Message
     context_object_name = "messages"
     template_name = "mailing/message/message_list.html"
 
+    def get_queryset(self):
+        return Message.objects.filter(owner=self.request.user)
 
-class MessageDetail(DetailView):
+
+class MessageDetail(LoginRequiredMixin, DetailView):
     model = Message
     context_object_name = "message"
     template_name = "mailing/message/message_detail.html"
+
+    def get_queryset(self):
+        return Message.objects.filter(owner=self.request.user)
 
 
 class MessageCreate(LoginRequiredMixin, CreateView):
@@ -108,30 +129,42 @@ class MessageCreate(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class MessageUpdate(UpdateView):
+class MessageUpdate(LoginRequiredMixin, UpdateView):
     model = Message
     form_class = MessageForm
     template_name = "mailing/message/message_form.html"
     success_url = reverse_lazy("mailing:message_list")
 
+    def get_queryset(self):
+        return Message.objects.filter(owner=self.request.user)
 
-class MessageDelete(DeleteView):
+
+class MessageDelete(LoginRequiredMixin, DeleteView):
     model = Message
     success_url = reverse_lazy("mailing:message_list")
     template_name = "mailing/message/message_confirm_delete.html"
 
+    def get_queryset(self):
+        return Message.objects.filter(owner=self.request.user)
+
 
 # Views for mailing
-class MailingList(ListView):
+class MailingList(LoginRequiredMixin, ListView):
     model = Mailing
     context_object_name = "mailings"
     template_name = "mailing/mailing/mailing_list.html"
 
+    def get_queryset(self):
+        return Mailing.objects.filter(owner=self.request.user)
 
-class MailingDetail(DetailView):
+
+class MailingDetail(LoginRequiredMixin, DetailView):
     model = Mailing
     context_object_name = "mailing"
     template_name = "mailing/mailing/mailing_detail.html"
+
+    def get_queryset(self):
+        return Mailing.objects.filter(owner=self.request.user)
 
     def get_object(self, queryset=None):
         obj = super().get_object(queryset)
@@ -153,26 +186,32 @@ class MailingCreate(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class MailingUpdate(UpdateView):
+class MailingUpdate(LoginRequiredMixin, UpdateView):
     model = Mailing
     form_class = MailingForm
     template_name = "mailing/mailing/mailing_form.html"
     success_url = reverse_lazy("mailing:mailing_list")
 
+    def get_queryset(self):
+        return Mailing.objects.filter(owner=self.request.user)
 
-class MailingDelete(DeleteView):
+
+class MailingDelete(LoginRequiredMixin, DeleteView):
     model = Mailing
     success_url = reverse_lazy("mailing:mailing_list")
     template_name = "mailing/mailing/mailing_confirm_delete.html"
 
+    def get_queryset(self):
+        return Mailing.objects.filter(owner=self.request.user)
 
-class StartMailing(View):
+
+class StartMailing(LoginRequiredMixin, View):
     """Контроллер для ручного запуска рассылки по требованию через интерфейс пользователя"""
 
     template_name = "mailing/mailing/mailing_detail.html"
 
     def post(self, request, pk):
-        mailing = get_object_or_404(Mailing, pk=pk)
+        mailing = get_object_or_404(Mailing, pk=pk, owner=request.user)
         now = timezone.now()
         if not (mailing.start_time <= now <= mailing.end_time):
             return render(

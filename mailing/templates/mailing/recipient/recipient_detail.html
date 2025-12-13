@@ -5,9 +5,10 @@
     <h2>Клиент: {{ recipient.full_name }}</h2>
     <p><b>Email:</b> {{ recipient.email }}</p>
     <p><b>Комментарий:</b> {{ recipient.comment }}</p>
-
+    {% if recipient.owner == user %}
     <a href="{% url 'mailing:recipient_update' recipient.pk %}" class="btn btn-warning">Изменить</a>
     <a href="{% url 'mailing:recipient_delete' recipient.pk %}" class="btn btn-danger">Удалить</a>
+    {% endif %}
     <hr>
     <a class="btn btn-primary" href="{% url 'mailing:recipient_list' %}">Назад</a>
 </div>
