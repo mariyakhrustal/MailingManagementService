@@ -1,11 +1,14 @@
 from django.db import models
 from django.utils import timezone
 
+from users.models import User
+
 
 class Recipient(models.Model):
     email = models.EmailField(unique=True, verbose_name="Почта")
     full_name = models.CharField(max_length=255, verbose_name="ФИО")
     comment = models.TextField(blank=True, null=True, verbose_name="Комментарий")
+    owner = models.ForeignKey(User, on_delete=models.CASCADE, blank=True, null=True, related_name="recipients")
 
     def __str__(self):
         return f"{self.full_name}: {self.email}"
@@ -18,6 +21,7 @@ class Recipient(models.Model):
 class Message(models.Model):
     subject = models.CharField(max_length=255, verbose_name="Тема письма")
     body = models.TextField(blank=True, null=True, verbose_name="Тело письма")
+    owner = models.ForeignKey(User, on_delete=models.CASCADE, blank=True, null=True, related_name="messages")
 
     def __str__(self):
         return self.subject
@@ -53,6 +57,7 @@ class Mailing(models.Model):
     )
     start_time = models.DateTimeField(verbose_name="Дата и время отправки рассылки")
     end_time = models.DateTimeField(verbose_name="Дата и время окончания отправки рассылки")
+    owner = models.ForeignKey(User, on_delete=models.CASCADE, blank=True, null=True, related_name="mailings_created")
 
     def update_status(self):
         now = timezone.now()
