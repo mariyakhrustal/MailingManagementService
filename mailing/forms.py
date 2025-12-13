@@ -28,6 +28,7 @@ class RecipientForm(StyleFormMixin, forms.ModelForm):
             "full_name",
             "comment",
         )
+        exclude = ("owner",)
 
 
 class MessageForm(StyleFormMixin, forms.ModelForm):
@@ -37,6 +38,7 @@ class MessageForm(StyleFormMixin, forms.ModelForm):
             "subject",
             "body",
         )
+        exclude = ("owner",)
 
 
 class MailingForm(StyleFormMixin, forms.ModelForm):
@@ -48,6 +50,7 @@ class MailingForm(StyleFormMixin, forms.ModelForm):
             "message",
             "recipients",
         )
+        exclude = ("owner",)
         widgets = {"recipients": forms.CheckboxSelectMultiple}
 
     def __init__(self, *args, **kwargs):

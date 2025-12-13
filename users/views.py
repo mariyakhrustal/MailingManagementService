@@ -26,7 +26,7 @@ class UserRegisterView(CreateView):
         send_mail(
             subject="Подтверждение почты",
             message=f"Перейдите по ссылке для подтверждения почты {url}",
-            from_email=settings.EMAIL_HOST_USER,
+            from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[user.email],
         )
         return super().form_valid(form)

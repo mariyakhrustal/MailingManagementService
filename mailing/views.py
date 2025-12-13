@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.mail import send_mail
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse_lazy
@@ -53,11 +54,18 @@ class RecipientDetail(DetailView):
     template_name = "mailing/recipient/recipient_detail.html"
 
 
-class RecipientCreate(CreateView):
+class RecipientCreate(LoginRequiredMixin, CreateView):
     model = Recipient
     form_class = RecipientForm
     template_name = "mailing/recipient/recipient_form.html"
     success_url = reverse_lazy("mailing:recipient_list")
+
+    def form_valid(self, form):
+        recipient = form.save()
+        user = self.request.user
+        recipient.owner = user
+        recipient.save()
+        return super().form_valid(form)
 
 
 class RecipientUpdate(UpdateView):
@@ -86,11 +94,18 @@ class MessageDetail(DetailView):
     template_name = "mailing/message/message_detail.html"
 
 
-class MessageCreate(CreateView):
+class MessageCreate(LoginRequiredMixin, CreateView):
     model = Message
     form_class = MessageForm
     template_name = "mailing/message/message_form.html"
     success_url = reverse_lazy("mailing:message_list")
+
+    def form_valid(self, form):
+        message = form.save()
+        user = self.request.user
+        message.owner = user
+        message.save()
+        return super().form_valid(form)
 
 
 class MessageUpdate(UpdateView):
@@ -124,11 +139,18 @@ class MailingDetail(DetailView):
         return obj
 
 
-class MailingCreate(CreateView):
+class MailingCreate(LoginRequiredMixin, CreateView):
     model = Mailing
     form_class = MailingForm
     template_name = "mailing/mailing/mailing_form.html"
     success_url = reverse_lazy("mailing:mailing_list")
+
+    def form_valid(self, form):
+        mailing = form.save()
+        user = self.request.user
+        mailing.owner = user
+        mailing.save()
+        return super().form_valid(form)
 
 
 class MailingUpdate(UpdateView):
