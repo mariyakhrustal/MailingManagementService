@@ -16,6 +16,9 @@ class Recipient(models.Model):
     class Meta:
         verbose_name = "Получатель рассылки"
         verbose_name_plural = "Получатели рассылки"
+        permissions = [
+            ("can_view_all_recipients", "Can view all recipients"),
+        ]
 
 
 class Message(models.Model):
@@ -29,6 +32,9 @@ class Message(models.Model):
     class Meta:
         verbose_name = "Сообщение"
         verbose_name_plural = "Сообщения"
+        permissions = [
+            ("can_view_all_messages", "Can view all messages"),
+        ]
 
 
 class Mailing(models.Model):
@@ -79,6 +85,10 @@ class Mailing(models.Model):
     class Meta:
         verbose_name = "Рассылка"
         verbose_name_plural = "Рассылки"
+        permissions = [
+            ("can_view_all_mailings", "Can view all mailings"),
+            ("can_disable_mailing", "Can disable mailing"),
+        ]
 
 
 class MailingAttempt(models.Model):

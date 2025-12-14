@@ -1,13 +1,32 @@
 import secrets
 
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core.mail import send_mail
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
-from django.views.generic import CreateView, DetailView, UpdateView
+from django.views import View
+from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
 from config import settings
 from users.forms import ProfileForm, UserRegisterForm
 from users.models import User
+
+
+class UserListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    model = User
+    template_name = "users/user_list.html"
+    context_object_name = "users"
+    permission_required = "users.view_user"
+
+
+class UserBlockView(LoginRequiredMixin, PermissionRequiredMixin, View):
+    permission_required = "users.change_user"
+
+    def post(self, request, pk):
+        user = get_object_or_404(User, pk=pk)
+        user.is_active = False
+        user.save()
+        return redirect("users:user_list")
 
 
 class UserRegisterView(CreateView):
