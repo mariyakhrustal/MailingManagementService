@@ -19,7 +19,7 @@ class MailingAttemptList(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
         user = self.request.user
-        if user.groups.filter(name="managers").exists():
+        if user.groups.filter(name="Managers").exists():
             return MailingAttempt.objects.all()
         return MailingAttempt.objects.filter(mailing__owner=user)
 
@@ -55,7 +55,7 @@ class RecipientList(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
         user = self.request.user
-        if user.groups.filter(name="managers").exists():
+        if user.groups.filter(name="Managers").exists():
             return Recipient.objects.all()
         return Recipient.objects.filter(owner=user)
 
@@ -66,7 +66,10 @@ class RecipientDetail(LoginRequiredMixin, DetailView):
     template_name = "mailing/recipient/recipient_detail.html"
 
     def get_queryset(self):
-        return Recipient.objects.filter(owner=self.request.user)
+        user = self.request.user
+        if user.groups.filter(name="Managers").exists():
+            return Recipient.objects.all()
+        return Recipient.objects.filter(owner=user)
 
 
 class RecipientCreate(LoginRequiredMixin, CreateView):
@@ -110,7 +113,7 @@ class MessageList(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
         user = self.request.user
-        if user.groups.filter(name="managers").exists():
+        if user.groups.filter(name="Managers").exists():
             return Message.objects.all()
         return Message.objects.filter(owner=user)
 
@@ -121,7 +124,10 @@ class MessageDetail(LoginRequiredMixin, DetailView):
     template_name = "mailing/message/message_detail.html"
 
     def get_queryset(self):
-        return Message.objects.filter(owner=self.request.user)
+        user = self.request.user
+        if user.groups.filter(name="Managers").exists():
+            return Message.objects.all()
+        return Message.objects.filter(owner=user)
 
 
 class MessageCreate(LoginRequiredMixin, CreateView):
@@ -165,7 +171,7 @@ class MailingList(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
         user = self.request.user
-        if user.groups.filter(name="managers").exists():
+        if user.groups.filter(name="Managers").exists():
             return Mailing.objects.all()
         return Mailing.objects.filter(owner=user)
 
@@ -176,7 +182,10 @@ class MailingDetail(LoginRequiredMixin, DetailView):
     template_name = "mailing/mailing/mailing_detail.html"
 
     def get_queryset(self):
-        return Mailing.objects.filter(owner=self.request.user)
+        user = self.request.user
+        if user.groups.filter(name="Managers").exists():
+            return Mailing.objects.all()
+        return Mailing.objects.filter(owner=user)
 
     def get_object(self, queryset=None):
         obj = super().get_object(queryset)

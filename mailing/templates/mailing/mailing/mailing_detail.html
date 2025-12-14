@@ -24,14 +24,16 @@
         {% for r in mailing.recipients.all %}
         <li>{{ r.full_name }} — {{ r.email }}</li>
         {% empty %}
-        <tr>
-            <td colspan="3">Получателей нет</td>
-        </tr>
+        <li>Получателей нет</li>
         {% endfor %}
     </ul>
-    {% if mailing.owner == user %}
+    {% if perms.mailing.change_mailing %}
     <a href="{% url 'mailing:mailing_update' mailing.pk %}" class="btn btn-warning me-1">Изменить</a>
+    {% endif %}
+    {% if perms.mailing.delete_mailing %}
     <a href="{% url 'mailing:mailing_delete' mailing.pk %}" class="btn btn-danger ms-1">Удалить</a>
+    {% endif %}
+    {% if perms.mailing.change_mailing %}
     <div class="d-flex justify-content-center mt-2">
         <form action="{% url 'mailing:mailing_start' mailing.pk %}" method="post">
             {% csrf_token %}

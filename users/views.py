@@ -24,6 +24,8 @@ class UserBlockView(LoginRequiredMixin, PermissionRequiredMixin, View):
 
     def post(self, request, pk):
         user = get_object_or_404(User, pk=pk)
+        if user == request.user:
+            return redirect("users:user_list")
         user.is_active = False
         user.save()
         return redirect("users:user_list")

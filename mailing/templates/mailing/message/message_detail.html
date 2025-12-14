@@ -4,8 +4,10 @@
 <div>
     <h2>Сообщение: {{ message.subject }}</h2>
     <p><b>Текст письма:</b> {{ message.body }}</p>
-    {% if message.owner == user %}
+    {% if perms.mailing.change_message %}
     <a href="{% url 'mailing:message_update' message.pk %}" class="btn btn-warning">Изменить</a>
+    {% endif %}
+    {% if perms.mailing.delete_message %}
     <a href="{% url 'mailing:message_delete' message.pk %}" class="btn btn-danger">Удалить</a>
     {% endif %}
     <hr>
