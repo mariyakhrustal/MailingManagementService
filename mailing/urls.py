@@ -28,6 +28,7 @@ urlpatterns = [
     path("mailings/<int:pk>/delete/", views.MailingDelete.as_view(), name="mailing_delete"),
     path("mailings/<int:pk>/start/", views.StartMailing.as_view(), name="mailing_start"),
     path("mailings/<int:pk>/disable/", views.DisableMailing.as_view(), name="mailing_disable"),
+    path("statistics/", views.MailingStatistics.as_view(), name="mailing_statistics"),
     # mailing attempt
     path("mailings/attempts/", views.MailingAttemptList.as_view(), name="attempt_list"),
 ]

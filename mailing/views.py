@@ -290,3 +290,19 @@ class DisableMailing(LoginRequiredMixin, PermissionRequiredMixin, View):
         mailing.save(update_fields=["status", "end_time"])
 
         return redirect("mailing:mailing_list")
+
+
+class MailingStatistics(LoginRequiredMixin, TemplateView):
+    template_name = "mailing/statistics.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+
+        attempts = MailingAttempt.objects.filter(mailing__owner=user)
+
+        context["success_count"] = attempts.filter(status="success").count()
+        context["fail_count"] = attempts.filter(status="fail").count()
+        context["sent_messages"] = attempts.filter(status="success").count()
+
+        return context

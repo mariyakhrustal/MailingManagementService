@@ -27,13 +27,9 @@
         <li>Получателей нет</li>
         {% endfor %}
     </ul>
-    {% if perms.mailing.change_mailing %}
+    {% if mailing.owner == user %}
     <a href="{% url 'mailing:mailing_update' mailing.pk %}" class="btn btn-warning me-1">Изменить</a>
-    {% endif %}
-    {% if perms.mailing.delete_mailing %}
     <a href="{% url 'mailing:mailing_delete' mailing.pk %}" class="btn btn-danger ms-1">Удалить</a>
-    {% endif %}
-    {% if perms.mailing.change_mailing %}
     <div class="d-flex justify-content-center mt-2">
         <form action="{% url 'mailing:mailing_start' mailing.pk %}" method="post">
             {% csrf_token %}
@@ -43,7 +39,7 @@
         </form>
     </div>
     {% endif %}
-    {% if perms.mailing.can_disable_mailing %}
+    {% if perms.mailing.can_disable_mailing and mailing.owner != user %}
     <div class="d-flex justify-content-center mt-2">
         <form action="{% url 'mailing:mailing_disable' mailing.pk %}" method="post">
             {% csrf_token %}
