@@ -1,7 +1,7 @@
 from django.conf import settings
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core.mail import send_mail
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views import View
@@ -277,3 +277,16 @@ class StartMailing(LoginRequiredMixin, View):
             self.template_name,
             {"mailing": mailing, "success": f"Рассылка завершена. Успешно: {success_count}, Ошибки: {fail_count}."},
         )
+
+
+class DisableMailing(LoginRequiredMixin, PermissionRequiredMixin, View):
+    permission_required = "mailing.can_disable_mailing"
+
+    def post(self, request, pk):
+        mailing = get_object_or_404(Mailing, pk=pk)
+
+        mailing.status = Mailing.STATUS_FINISHED
+        mailing.end_time = timezone.now()
+        mailing.save(update_fields=["status", "end_time"])
+
+        return redirect("mailing:mailing_list")

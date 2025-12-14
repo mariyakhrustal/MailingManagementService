@@ -43,6 +43,16 @@
         </form>
     </div>
     {% endif %}
+    {% if perms.mailing.can_disable_mailing %}
+    <div class="d-flex justify-content-center mt-2">
+        <form action="{% url 'mailing:mailing_disable' mailing.pk %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                Отключить рассылку
+            </button>
+        </form>
+    </div>
+    {% endif %}
     <hr>
     <a class="btn btn-primary" href="{% url 'mailing:mailing_list' %}">Назад</a>
 </div>
