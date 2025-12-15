@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.decorators.cache import cache_page
 
 from mailing import views
 from mailing.apps import MailingConfig
@@ -7,7 +8,7 @@ app_name = MailingConfig.name
 
 urlpatterns = [
     # home page
-    path("", views.Home.as_view(), name="home"),
+    path("", cache_page(60 * 10)(views.Home.as_view()), name="home"),
     # recipient
     path("recipients/", views.RecipientList.as_view(), name="recipient_list"),
     path("recipients/<int:pk>/", views.RecipientDetail.as_view(), name="recipient_detail"),
@@ -28,7 +29,7 @@ urlpatterns = [
     path("mailings/<int:pk>/delete/", views.MailingDelete.as_view(), name="mailing_delete"),
     path("mailings/<int:pk>/start/", views.StartMailing.as_view(), name="mailing_start"),
     path("mailings/<int:pk>/disable/", views.DisableMailing.as_view(), name="mailing_disable"),
-    path("statistics/", views.MailingStatistics.as_view(), name="mailing_statistics"),
+    path("statistics/", cache_page(60 * 10)(views.MailingStatistics.as_view()), name="mailing_statistics"),
     # mailing attempt
-    path("mailings/attempts/", views.MailingAttemptList.as_view(), name="attempt_list"),
+    path("mailings/attempts/", cache_page(60 * 10)(views.MailingAttemptList.as_view()), name="attempt_list"),
 ]
