@@ -1,0 +1,24 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h1 class="mb-3">Профиль</h1>
+
+    {% if user.avatar %}
+    <img src="{{ user.avatar.url }}" alt="Аватар" class="rounded-circle mb-3" width="150" height="150">
+    {% else %}
+    <i class="bi bi-person-circle" style="font-size: 100px;"></i>
+    {% endif %}
+
+    <p><b>Email:</b> {{ user.email }}</p>
+    <p><b>Телефон:</b> {{ user.phone|default:"—" }}</p>
+    <p><b>Страна:</b> {{ user.country|default:"—" }}</p>
+
+    <a href="{% url 'users:profile_edit' %}" class="btn btn-warning me-1">Редактировать</a>
+    <a href="{% url 'mailing:home' %}" class="btn btn-primary">Назад</a>
+
+</div>
+{% endblock %}

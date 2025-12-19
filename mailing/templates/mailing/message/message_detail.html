@@ -1,0 +1,14 @@
+{% extends 'mailing/base.html' %}
+
+{% block content %}
+<div>
+    <h2>Сообщение: {{ message.subject }}</h2>
+    <p><b>Текст письма:</b> {{ message.body }}</p>
+    {% if message.owner == user %}
+    <a href="{% url 'mailing:message_update' message.pk %}" class="btn btn-warning">Изменить</a>
+    <a href="{% url 'mailing:message_delete' message.pk %}" class="btn btn-danger">Удалить</a>
+    {% endif %}
+    <hr>
+    <a class="btn btn-primary" href="{% url 'mailing:message_list' %}">Назад</a>
+</div>
+{% endblock %}

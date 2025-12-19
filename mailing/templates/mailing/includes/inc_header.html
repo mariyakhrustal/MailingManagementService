@@ -1,0 +1,52 @@
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-dark">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="{% url 'mailing:home' %}">Сервис рассылок</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'mailing:home' %}">Главная</a></li>
+                {% if user.is_authenticated %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'mailing:recipient_list' %}">Получатели</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'mailing:message_list' %}">Сообщения</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'mailing:mailing_list' %}">Рассылки</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'mailing:attempt_list' %}">Попытки рассылки</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'mailing:mailing_statistics' %}">Моя статистика</a></li>
+                {% endif %}
+                {% if perms.users.view_user %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'users:user_list' %}">Пользователи</a></li>
+                {% endif %}
+            </ul>
+
+            <div class="d-flex">
+                {% if user.is_authenticated %}
+                <form method="post" action="{% url 'users:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger mt-1 me-3">Выйти</button>
+                </form>
+                <a href="{% url 'users:profile' %}" class="avatar-hover"
+                   data-bs-toggle="tooltip" data-bs-placement="bottom" title="Профиль">
+                    {% if user.avatar %}
+                    <img src="{{ user.avatar.url }}" alt="{{ user.email }}"
+                         width="50" height="50" class="rounded-circle">
+                    {% else %}
+                    <div class="rounded-circle d-flex justify-content-center align-items-center"
+                         style="width:50px; height:50px; background:#dee2e6;">
+                        <i class="bi bi-person-fill" style="font-size:28px; color:black;"></i>
+                    </div>
+                    {% endif %}
+                </a>
+
+                {% else %}
+                <a class="btn btn-outline-success me-2" href="{% url 'users:login' %}">Вход</a>
+                <a class="btn btn-outline-primary" href="{% url 'users:register' %}">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</nav>

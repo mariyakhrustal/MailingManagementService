@@ -1,0 +1,18 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Моя статистика{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h1 class="d-flex justify-content-center mb-5">Статистика по моим рассылкам</h1>
+
+    <div class="card p-4 mb-3">
+        <h4 class="mb-3">Статистика рассылок</h4>
+        <p><b>Успешные отправки:</b> {{ success_count }}</p>
+        <p><b>Неуспешные отправки:</b> {{ fail_count }}</p>
+        <p><b>Отправленных сообщений:</b> {{ sent_messages }}</p>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div>
+    <h2>Вход</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success">Войти</button>
+    </form>
+</div>
+{% endblock %}

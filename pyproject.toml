@@ -8,12 +8,12 @@ exclude = '''
   | \.mypy_cache
   | \.venv
   | _build
-  | manage.py
-  | migrations/
+  | manage\.py
+  | /migrations/
   | node_modules
   | media
   | staticfiles
-  | settings.py
+  | settings\.py
 )/
 '''
 
@@ -23,7 +23,7 @@ line_length = 119
 profile = "black"
 
 skip_glob = [
-    "migrations/*",
+    "*/migrations/*",
     "manage.py",
     "settings.py"
 ]

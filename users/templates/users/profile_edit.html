@@ -1,0 +1,17 @@
+{% extends 'mailing/base.html' %}
+
+{% block title %}Редактирование профиля{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h1 class="mb-3">Редактировать профиль</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success mb-2">Сохранить</button>
+    </form>
+    <a href="{% url 'mailing:home' %}" class="btn btn-primary">Назад</a>
+
+</div>
+{% endblock %}

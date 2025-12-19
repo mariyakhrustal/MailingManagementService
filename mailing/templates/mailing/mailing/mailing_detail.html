@@ -1,0 +1,55 @@
+{% extends 'mailing/base.html' %}
+
+{% block content %}
+{% if error %}
+<div style="color: red; font-weight: bold; margin-bottom: 15px;">
+    {{ error }}
+</div>
+{% endif %}
+
+{% if success %}
+<div style="color: green; font-weight: bold; margin-bottom: 15px;">
+    {{ success }}
+</div>
+{% endif %}
+
+<div>
+    <h2>Рассылка №{{ mailing.pk }}</h2>
+    <p><b>Статус:</b> {{ mailing.status }}</p>
+    <p><b>Начало отправки:</b> {{ mailing.start_time|date:"d.m.Y H:i" }}</p>
+    <p><b>Окончание отправки:</b> {{ mailing.end_time|date:"d.m.Y H:i" }}</p>
+    <p><b>Сообщение:</b> {{ mailing.message.subject }}</p>
+    <p><b>Получатели:</b></p>
+    <ul>
+        {% for r in mailing.recipients.all %}
+        <li>{{ r.full_name }} — {{ r.email }}</li>
+        {% empty %}
+        <li>Получателей нет</li>
+        {% endfor %}
+    </ul>
+    {% if mailing.owner == user %}
+    <a href="{% url 'mailing:mailing_update' mailing.pk %}" class="btn btn-warning me-1">Изменить</a>
+    <a href="{% url 'mailing:mailing_delete' mailing.pk %}" class="btn btn-danger ms-1">Удалить</a>
+    <div class="d-flex justify-content-center mt-2">
+        <form action="{% url 'mailing:mailing_start' mailing.pk %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">
+                Отправить сейчас
+            </button>
+        </form>
+    </div>
+    {% endif %}
+    {% if perms.mailing.can_disable_mailing and mailing.owner != user %}
+    <div class="d-flex justify-content-center mt-2">
+        <form action="{% url 'mailing:mailing_disable' mailing.pk %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                Отключить рассылку
+            </button>
+        </form>
+    </div>
+    {% endif %}
+    <hr>
+    <a class="btn btn-primary" href="{% url 'mailing:mailing_list' %}">Назад</a>
+</div>
+{% endblock %}
